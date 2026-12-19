@@ -1,0 +1,64 @@
+{
+  "name": "agentkit-weather-markets",
+  "version": "0.1.0",
+  "description": "Coinbase AgentKit action provider for Polymarket highest-temperature markets: free settlement facts (observed max so far, ruled-out brackets, hours left, station rules) and paid x402 briefs on Base, from the x402 Weather Agent.",
+  "keywords": [
+    "agentkit",
+    "coinbase",
+    "x402",
+    "polymarket",
+    "weather",
+    "metar",
+    "prediction-markets",
+    "ai-agents",
+    "base"
+  ],
+  "homepage": "https://github.com/pedieth/agentkit-weather-markets#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pedieth/agentkit-weather-markets.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pedieth/agentkit-weather-markets/issues"
+  },
+  "license": "MIT",
+  "author": "pedieth",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "pretest": "rm -rf build-test && tsc -p tsconfig.test.json",
+    "test": "node --test build-test/test/unit.test.js",
+    "pretest:live": "rm -rf build-test && tsc -p tsconfig.test.json",
+    "test:live": "node --test build-test/test/live.test.js",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@x402/evm": "~2.27.0",
+    "@x402/fetch": "~2.27.0"
+  },
+  "peerDependencies": {
+    "@coinbase/agentkit": ">=0.10.0",
+    "zod": "^3.23.8 || ^4.0.0"
+  },
+  "devDependencies": {
+    "@coinbase/agentkit": "^0.10.4",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "viem": "2.38.3",
+    "zod": "^3.23.8"
+  },
+  "overrides": {
+    "@x402/svm": "~2.27.0"
+  }
+}
